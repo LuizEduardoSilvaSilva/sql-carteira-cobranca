@@ -7,6 +7,7 @@ os resultados e o raciocínio por trás delas, inclusive os caminhos que não de
 > **Base fictícia.** Nenhum dado aqui vem de empresa ou cliente real. A base é gerada pelo script
 > `gerar_base.py`, com semente fixa (sempre gera a mesma base), e tem problemas de qualidade
 > plantados de propósito, como os que aparecem em bases reais.
+> O script foi gerado com apoio de IA generativa (Claude); as consultas e a análise são minhas.
 
 ## Por que este projeto
 
