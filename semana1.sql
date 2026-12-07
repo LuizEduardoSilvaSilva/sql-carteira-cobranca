@@ -181,7 +181,8 @@
 --	linha avance caso uma das condições seja satisfeita), além da condição incompleta (como OR e AND
 --	analisam condições, a construção da primeira parte da condição do AND não era, de fato, uma
 --	condição). Retornava apenas um texto. Logo, no caso do AND, se um dos lados da condição é falso,
---	o resultado inteiro é falso.
+--	o resultado inteiro é falso. No SQLite, um texto usado como condição é convertido em número; 
+--	'curitiba' vira 0, que é falso. No PostgreSQL, essa consulta daria erro.
 
 	SELECT COUNT(TRIM(cidade))
 	FROM clientes
