@@ -7,7 +7,6 @@ os resultados e o raciocínio por trás delas, inclusive os caminhos que não de
 > **Base fictícia.** Nenhum dado aqui vem de empresa ou cliente real. A base é gerada pelo script
 > `gerar_base.py`, com semente fixa (sempre gera a mesma base), e tem problemas de qualidade
 > plantados de propósito, como os que aparecem em bases reais.
-> O script foi gerado com apoio de IA generativa (Claude); as consultas e a análise são minhas.
 
 ## Por que este projeto
 
@@ -76,11 +75,44 @@ das fórmulas do Excel: funções aninhadas, lidas de dentro para fora, com o re
 de argumento para a outra. Os nomes mudam, mas a forma de pensar e de escrever é a mesma, e isso
 facilitou bastante.
 
+### Semana 2 · Agregar, agrupar e trabalhar com datas
+`SUM`, `AVG`, `MAX`, `MIN`, `GROUP BY`, `HAVING`, `CASE`, `NOT IN` com subconsulta, subconsulta
+como coluna, `STRFTIME` e `BETWEEN` com datas. Arquivo: [`semana2.sql`](semana2.sql)
+
+Principais achados:
+
+- **A carteira está em run-off.** As últimas vendas dos quatro empreendimentos aconteceram entre
+  30/05 e 19/06/2025. Desde então, o valor que vence por mês só cai: o pico foi em junho, julho e
+  agosto de 2025, a queda ao longo de 2026 é de 35% e os vencimentos terminam em junho de 2030.
+  Como os quatro pararam de vender quase ao mesmo tempo, esgotamento das unidades não parece ser
+  o motivo. Sem dado de estoque, fica como pergunta para quem forneceu a base.
+- **Inadimplência de R$ 7,9 milhões.** São 2.218 parcelas vencidas até a data de referência e
+  sem nenhum pagamento: 31% do saldo a receber. Os outros 69% (R$ 17,7 milhões) ainda vão vencer.
+- **62% recebido não é 38% de inadimplência.** A razão entre recebido e total da carteira mistura
+  parcelas atrasadas com parcelas que ainda nem venceram. Para falar de inadimplência, é preciso
+  separar o vencido.
+- **O Parque das Gralhas lidera pelo tamanho dos contratos.** Ele concentra o maior valor
+  (R$ 23,7 milhões), com ticket médio de R$ 190,9 mil, 21% acima do segundo colocado. A quantidade
+  de contratos é parecida entre os quatro empreendimentos.
+- **Vencimentos sem sazonalidade possível.** Todos os meses do ano têm o mesmo valor de
+  vencimentos. Não é estabilidade do negócio: os prazos são múltiplos de 12 e as parcelas de cada
+  contrato têm o mesmo valor, então cada contrato passa igualmente por todos os meses.
+- **Filtrar grupos sujos esconde dados.** Com `HAVING`, Curitiba aparece em quatro linhas e o
+  ranking de cidades fica distorcido. Uma cidade com 21 clientes divididos em duas grafias sumiria
+  do filtro "mais de 20".
+- **Boleto domina o recebimento.** Boleto responde por 50% do valor recebido, pix por 33% e
+  débito automático por 17%. Os 7 pagamentos sem valor estão só no boleto e no pix.
+
+Em aberto para as próximas semanas: o cálculo do saldo a receber dá cerca de R$ 51 mil de
+diferença dependendo do caminho, e há 24 registros de pagamento a mais do que parcelas pagas.
+Algo está inflando o recebido.
+
+[Sua observação pessoal sobre a semana, em uma ou duas linhas.]
+
 ### Próximas semanas
 
 | Semana | Tema |
 |---|---|
-| 2 | Agregações, `GROUP BY` e datas |
 | 3 | `JOIN`s |
 | 4 | `CASE`, subconsultas e CTEs |
 | 5 | Funções de janela |
@@ -94,6 +126,7 @@ facilitou bastante.
 | `carteira.db` | A base SQLite |
 | `gerar_base.py` | Script que gera a base (o cabeçalho lista os problemas plantados) |
 | `semana1.sql` | Consultas, resultados e comentários da semana 1 |
+| `semana2.sql` | Consultas, resultados e comentários da semana 2 |
 
 ## Contato
 
