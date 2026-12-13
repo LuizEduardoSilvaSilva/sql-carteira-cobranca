@@ -107,7 +107,8 @@ Em aberto para as próximas semanas: o cálculo do saldo a receber dá cerca de 
 diferença dependendo do caminho, e há 24 registros de pagamento a mais do que parcelas pagas.
 Algo está inflando o recebido.
 
-[Sua observação pessoal sobre a semana, em uma ou duas linhas.]
+Essa semana foi mais desafiadora e interessante do que a primeira. E isso é ótimo para aguçar a
+curiosidade sobre o que vem pela frente.
 
 ### Próximas semanas
 
